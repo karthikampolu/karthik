@@ -25,7 +25,7 @@ export default function Nav() {
             className="font-display text-lg tracking-tight text-[color:var(--text)]"
             onClick={() => setOpen(false)}
           >
-            AK
+            Karthikay Ampolu
           </Link>
 
           <nav className="hidden sm:flex items-center gap-7">
