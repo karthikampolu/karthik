@@ -28,7 +28,7 @@ export default function Home() {
         <Container className="max-w-5xl pt-14 pb-16 sm:pt-20 sm:pb-24 md:pt-32 md:pb-32 relative">
           <Eyebrow>Business Engineering</Eyebrow>
           <h1 className="font-display text-[clamp(3.5rem,15vw,4.5rem)] sm:text-6xl md:text-7xl leading-[0.95] tracking-tight text-[color:var(--text)]">
-            AK
+            Karthikay Ampolu
           </h1>
           <p className="mt-6 sm:mt-8 max-w-xl text-[16px] sm:text-[17px] md:text-lg leading-relaxed text-[color:var(--text-muted)]">
             I build software, study how businesses work, and try to stay a
