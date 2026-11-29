@@ -3,7 +3,6 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Award, Download } from "lucide-react";
 import Container from "@/components/ui/container";
 import HeroSceneLazy from "@/components/fx/hero-scene-lazy";
-import Portrait from "@/components/fx/portrait";
 import Tilt from "@/components/fx/tilt";
 import { Reveal, RotatingWords } from "@/components/fx/motion";
 import { profile } from "@/lib/profile";
@@ -17,11 +16,11 @@ export default function Home() {
     <>
       {/* ------------------------------------------------------------ HERO */}
       <section className="relative isolate -mt-[68px] flex min-h-[100svh] items-center overflow-hidden pt-[68px]">
-        <HeroSceneLazy className="absolute inset-0 -z-10 opacity-60 md:left-[30%] md:opacity-100" />
+        <HeroSceneLazy className="absolute inset-0 -z-10 opacity-50 md:left-[38%] md:opacity-100" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-[color:var(--bg)] via-[color:var(--bg)]/70 to-transparent md:via-[color:var(--bg)]/40" />
 
         <Container className="max-w-6xl py-16">
-          <div className="grid items-center gap-14 md:grid-cols-[1.25fr_1fr]">
+          <div className="max-w-2xl">
             <div>
               <Reveal delay={0.08}>
                 <h1 className="font-display text-[clamp(3rem,9vw,6.2rem)] leading-[0.92]">
@@ -65,9 +64,6 @@ export default function Home() {
               </Reveal>
             </div>
 
-            <Reveal delay={0.2} className="mx-auto w-full max-w-[340px] md:max-w-[400px]">
-              <Portrait />
-            </Reveal>
           </div>
         </Container>
 
