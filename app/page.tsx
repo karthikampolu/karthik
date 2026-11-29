@@ -175,7 +175,7 @@ export default function Home() {
         <Container className="max-w-6xl py-12">
           <SectionHead eyebrow="Credentials" title="Certificates" href="/certificates" cta="View all" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {profile.certificates.map((c, i) => (
+            {profile.certificates.slice(0, 3).map((c, i) => (
               <Reveal key={c.slug} delay={i * 0.06}>
                 <Tilt className="rounded-3xl">
                   <Link href="/certificates" className="ring-gradient block overflow-hidden rounded-3xl bg-[color:var(--surface)]">

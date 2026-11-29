@@ -30,7 +30,7 @@ export const profile = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/karthik-a-942573328/" },
   ],
   /** Set once the photo is added to /public (a background-removed PNG works best). */
-  photo: null as string | null,
+  photo: "/me.jpg" as string | null,
   /** Set once the resume PDF is added to /public. */
   resume: null as { pdf: string; image?: string; updated: string } | null,
 
@@ -94,6 +94,61 @@ export const profile = {
   } as Record<string, string[]>,
 
   certificates: [
+    {
+      slug: "nism-series-viii",
+      title: "NISM Series VIII: Equity Derivatives",
+      issuer: "National Institute of Securities Markets",
+      date: "Aug 2024",
+      detail: "Passed with 69 marks · valid till Aug 2027",
+      pdf: "/certificates/nism-series-viii-equity-derivatives.pdf",
+      image: "/certificates/nism-series-viii-equity-derivatives.jpg",
+    },
+    {
+      slug: "nptel-blockchain",
+      title: "Blockchain and its Applications",
+      issuer: "NPTEL · IIT Kharagpur",
+      date: "Jan–Apr 2026",
+      detail: "Elite · Top 5% · 78%",
+      pdf: "/certificates/nptel-blockchain.pdf",
+      image: "/certificates/nptel-blockchain.jpg",
+    },
+    {
+      slug: "nptel-hci",
+      title: "Human Computer Interaction",
+      issuer: "NPTEL · IIIT Delhi",
+      date: "Jan–Apr 2026",
+      detail: "Elite · 94%",
+      pdf: "/certificates/nptel-human-computer-interaction.pdf",
+      image: "/certificates/nptel-human-computer-interaction.jpg",
+    },
+    {
+      slug: "nptel-cloud-computing",
+      title: "Cloud Computing",
+      issuer: "NPTEL · IIT Kharagpur",
+      date: "Jan–Apr 2026",
+      detail: "Elite · 76%",
+      pdf: "/certificates/nptel-cloud-computing.pdf",
+      image: "/certificates/nptel-cloud-computing.jpg",
+    },
+    {
+      slug: "nptel-discipline-star",
+      title: "NPTEL Discipline Star, Computer Science and Engineering",
+      issuer: "NPTEL · IIT Madras",
+      date: "Jan–Apr 2026",
+      detail: "Certificate of Appreciation",
+      pdf: "/certificates/nptel-discipline-star.pdf",
+      image: "/certificates/nptel-discipline-star.jpg",
+    },
+    {
+      slug: "nyif-stock-trading",
+      title: "Stock Trading Professional Certification (Stpcx.3.0)",
+      issuer: "New York Institute of Finance · edX",
+      date: "Mar 2024",
+      detail: "Verified certificate",
+      pdf: "/certificates/nyif-stock-trading-professional.pdf",
+      image: "/certificates/nyif-stock-trading-professional.jpg",
+      verify: "https://courses.edx.org/certificates/4950a20494a9451fa29ef93642e3265b",
+    },
     {
       slug: "nism-sebi-investor",
       title: "SEBI Investor Certification Examination",
