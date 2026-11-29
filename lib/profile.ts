@@ -29,8 +29,6 @@ export const profile = {
     { label: "GitHub", href: "https://github.com/karthikampolu" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/karthik-a-942573328/" },
   ],
-  /** Set once the photo is added to /public (a background-removed PNG works best). */
-  photo: "/me.jpg" as string | null,
   /** Set once the resume PDF is added to /public. */
   resume: null as { pdf: string; image?: string; updated: string } | null,
 

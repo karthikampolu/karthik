@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/container";
-import Portrait from "@/components/fx/portrait";
 import Tilt from "@/components/fx/tilt";
 import { Reveal } from "@/components/fx/motion";
 import { profile } from "@/lib/profile";
@@ -19,10 +18,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <Container className="max-w-6xl py-16 md:py-24">
-      <div className="grid items-center gap-14 md:grid-cols-[1fr_1.3fr]">
-        <Reveal className="mx-auto w-full max-w-[360px]">
-          <Portrait />
-        </Reveal>
+      <div className="max-w-3xl">
         <div>
           <Reveal>
             <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--accent)]">About</p>
