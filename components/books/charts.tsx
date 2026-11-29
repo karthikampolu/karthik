@@ -50,7 +50,7 @@ export function GroupedBar({
           return (
             <g key={d.label}>
               <rect x={gx} y={y(d.a)} width={bw} height={padT + plotH - y(d.a)} fill="var(--accent)" />
-              <rect x={gx + bw + 4} y={y(d.b)} width={bw} height={padT + plotH - y(d.b)} fill="var(--accent2, #f08a3c)" opacity={0.55} />
+              <rect x={gx + bw + 4} y={y(d.b)} width={bw} height={padT + plotH - y(d.b)} fill="var(--accent2, #c55a11)" opacity={0.55} />
               <text x={gx + bw} y={H - padB + 16} textAnchor="middle" fontSize={10.5} fill={FAINT}>
                 {d.label}
               </text>
@@ -121,7 +121,7 @@ export function Donut({ data }: { data: { label: string; value: number }[] }) {
   const cx = 90;
   const cy = 90;
   const START = -Math.PI / 2;
-  const tones = ["var(--accent)", "#f08a3c", "#7cc35a", "#d4b106", "#8ea2d4", "#d07aa6"];
+  const tones = ["var(--accent)", "#c55a11", "#548235", "#7d6608", "#5b6b8c", "#8a4b6b"];
 
   // cumulative fractions: offsets[i] .. offsets[i+1] is slice i
   const offsets = data.reduce<number[]>((acc, d) => [...acc, acc[acc.length - 1] + d.value / total], [0]);

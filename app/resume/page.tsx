@@ -20,7 +20,7 @@ export default function ResumePage() {
         <div className="lg:sticky lg:top-28">
           <Reveal>
             <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--accent)]">Resume</p>
-            <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] font-bold leading-[0.95]">
+            <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95]">
               One page, <span className="text-gradient">the whole story.</span>
             </h1>
             <p className="mt-5 max-w-md text-[16.5px] leading-relaxed text-[color:var(--text-muted)]">
@@ -34,7 +34,7 @@ export default function ResumePage() {
                   <a
                     href={r.pdf}
                     download
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--text)] px-6 py-3 text-[15px] font-medium text-[color:var(--bg)] transition hover:shadow-[0_0_40px_-6px_var(--accent)]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--text)] px-6 py-3 text-[15px] font-medium text-[color:var(--bg)] transition hover:bg-[#3a3830]"
                   >
                     <Download size={16} /> Download PDF
                   </a>
@@ -79,7 +79,7 @@ export default function ResumePage() {
               ) : (
                 <div className="space-y-6 rounded-[18px] bg-[color:var(--bg)] p-7">
                   <div>
-                    <p className="font-display text-2xl font-bold">{profile.name}</p>
+                    <p className="font-display text-2xl">{profile.name}</p>
                     <p className="text-[14px] text-[color:var(--text-muted)]">{profile.location}</p>
                   </div>
                   <ResumeBlock title="Experience">

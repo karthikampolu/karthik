@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div>
           <Reveal>
             <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--accent)]">About</p>
-            <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] font-bold leading-[0.95]">
+            <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95]">
               A student, <span className="text-gradient">first.</span>
             </h1>
           </Reveal>
@@ -55,7 +55,7 @@ export default function AboutPage() {
           <Reveal key={p.k} delay={i * 0.08}>
             <Tilt className="rounded-3xl" max={10}>
               <div className="glass h-full rounded-3xl p-7">
-                <p className="text-gradient font-display text-5xl font-bold" style={{ transform: "translateZ(40px)" }}>
+                <p className="text-gradient font-display text-5xl" style={{ transform: "translateZ(40px)" }}>
                   {p.k}
                 </p>
                 <p className="mt-4 font-display text-xl font-semibold text-[color:var(--text)]" style={{ transform: "translateZ(25px)" }}>
@@ -70,7 +70,7 @@ export default function AboutPage() {
 
       <div className="mt-24 grid gap-12 md:grid-cols-2">
         <Reveal>
-          <h2 className="mb-6 font-display text-3xl font-bold">Education</h2>
+          <h2 className="mb-6 font-display text-3xl">Education</h2>
           <div className="space-y-4">
             {profile.education.map((e) => (
               <div key={e.school} className="glass rounded-2xl p-5">
@@ -85,14 +85,14 @@ export default function AboutPage() {
           </div>
         </Reveal>
         <Reveal delay={0.08}>
-          <h2 className="mb-6 font-display text-3xl font-bold">Toolkit</h2>
+          <h2 className="mb-6 font-display text-3xl">Toolkit</h2>
           <div className="space-y-6">
             {Object.entries(profile.skills).map(([group, items]) => (
               <div key={group}>
                 <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[color:var(--text-faint)]">{group}</p>
                 <div className="flex flex-wrap gap-2">
                   {items.map((s) => (
-                    <span key={s} className="rounded-full border border-[color:var(--border-strong)] bg-white/[0.02] px-3.5 py-1.5 text-[14px] text-[color:var(--text-muted)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--text)]">
+                    <span key={s} className="rounded-full border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-3.5 py-1.5 text-[14px] text-[color:var(--text-muted)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--text)]">
                       {s}
                     </span>
                   ))}

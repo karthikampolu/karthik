@@ -17,7 +17,7 @@ export default function CertificatesPage() {
     <Container className="max-w-6xl py-16 md:py-24">
       <Reveal>
         <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[color:var(--accent)]">Credentials</p>
-        <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] font-bold leading-[0.95]">
+        <h1 className="font-display text-[clamp(2.6rem,7vw,4.5rem)] leading-[0.95]">
           Certificates<span className="text-gradient">.</span>
         </h1>
         <p className="mt-5 max-w-xl text-[16.5px] leading-relaxed text-[color:var(--text-muted)]">
@@ -58,7 +58,7 @@ export default function CertificatesPage() {
                       <a
                         href={c.pdf}
                         download
-                        className="inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-4 py-2 text-[14px] font-medium text-[color:var(--bg)] transition hover:shadow-[0_0_30px_-6px_var(--accent)]"
+                        className="inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-4 py-2 text-[14px] font-medium text-[color:var(--bg)] transition hover:bg-[#3a3830]"
                       >
                         <Download size={15} /> Download PDF
                       </a>

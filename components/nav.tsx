@@ -34,11 +34,11 @@ export default function Nav() {
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
       <div
         className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-3 pl-4 transition-all duration-500 ${
-          scrolled || open ? "glass bg-[#090a12]/80 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)]" : "border border-transparent"
+          scrolled || open ? "glass bg-[color:var(--bg)]/85 shadow-[0_10px_40px_-16px_rgba(38,36,31,0.25)]" : "border border-transparent"
         }`}
       >
         <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <span className="ring-gradient grid h-8 w-8 place-items-center rounded-lg bg-[color:var(--surface)] font-display text-[13px] font-semibold">
+          <span className="grid h-8 w-8 place-items-center rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--surface)] font-display text-[14px] font-semibold">
             {profile.short}
           </span>
           <span className="hidden font-display text-[15px] font-medium text-[color:var(--text)] sm:block">{profile.name}</span>
@@ -56,7 +56,7 @@ export default function Nav() {
               {isActive(l.href) && (
                 <motion.span
                   layoutId="nav-pill"
-                  className="absolute inset-0 -z-10 rounded-full bg-white/[0.07] ring-1 ring-white/10"
+                  className="absolute inset-0 -z-10 rounded-full bg-[color:var(--surface)] ring-1 ring-[color:var(--border)]"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
@@ -70,7 +70,7 @@ export default function Nav() {
             <a
               href={profile.resume.pdf}
               download
-              className="hidden items-center gap-1.5 rounded-full bg-[color:var(--text)] px-4 py-2 text-[13.5px] font-medium text-[color:var(--bg)] transition hover:shadow-[0_0_30px_-6px_var(--accent)] sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full bg-[color:var(--text)] px-4 py-2 text-[13.5px] font-medium text-[color:var(--bg)] transition hover:-translate-y-px sm:inline-flex"
             >
               <Download size={14} /> Resume
             </a>
@@ -101,7 +101,7 @@ export default function Nav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="glass mx-auto mt-2 max-w-6xl rounded-2xl bg-[#090a12]/90 p-2 lg:hidden"
+            className="glass mx-auto mt-2 max-w-6xl rounded-2xl bg-[color:var(--bg)]/95 p-2 lg:hidden"
             aria-label="Mobile"
           >
             {links.map((l, i) => (
@@ -110,7 +110,7 @@ export default function Nav() {
                   href={l.href}
                   onClick={() => setOpen(false)}
                   className={`block rounded-xl px-4 py-3 text-[16px] ${
-                    isActive(l.href) ? "bg-white/[0.07] text-[color:var(--text)]" : "text-[color:var(--text-muted)]"
+                    isActive(l.href) ? "bg-[color:var(--surface)] text-[color:var(--text)]" : "text-[color:var(--text-muted)]"
                   }`}
                 >
                   {l.label}

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 /**
- * WebGL hero: a breathing particle sphere around a wireframe core, with
+ * WebGL hero (tuned for the light theme): a breathing particle sphere around a wireframe core, with
  * orbit rings. Follows the pointer, tilts with scroll, pauses off-screen.
  */
 export default function HeroScene({ className = "" }: { className?: string }) {
@@ -53,13 +53,12 @@ export default function HeroScene({ className = "" }: { className?: string }) {
     const pMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
         uPixel: { value: renderer.getPixelRatio() },
-        uA: { value: new THREE.Color("#a594ff") },
-        uB: { value: new THREE.Color("#38e1ff") },
-        uC: { value: new THREE.Color("#ff7ac6") },
+        uA: { value: new THREE.Color("#3f4a3b") },
+        uB: { value: new THREE.Color("#c96442") },
+        uC: { value: new THREE.Color("#a39d8f") },
       },
       vertexShader: /* glsl */ `
         attribute float seed;
@@ -90,7 +89,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
           if (d > 0.5) discard;
           float glow = smoothstep(0.5, 0.0, d);
           vec3 col = mix(mix(uC, uA, smoothstep(0.0, 0.5, vMix)), uB, smoothstep(0.5, 1.0, vMix));
-          gl_FragColor = vec4(col, glow * vAlpha);
+          gl_FragColor = vec4(col, glow * vAlpha * 0.85);
         }
       `,
     });
@@ -100,27 +99,27 @@ export default function HeroScene({ className = "" }: { className?: string }) {
     // ---- Wireframe core.
     const core = new THREE.LineSegments(
       new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.05, 1)),
-      new THREE.LineBasicMaterial({ color: 0xa594ff, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending }),
+      new THREE.LineBasicMaterial({ color: 0x3f4a3b, transparent: true, opacity: 0.28 }),
     );
     group.add(core);
     const coreGlow = new THREE.Mesh(
       new THREE.IcosahedronGeometry(0.62, 3),
-      new THREE.MeshBasicMaterial({ color: 0x6d5bff, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending }),
+      new THREE.MeshBasicMaterial({ color: 0xc96442, transparent: true, opacity: 0.12 }),
     );
     group.add(coreGlow);
 
     // ---- Orbit rings.
-    const ringMat = (c: number, o: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending });
-    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.006, 8, 220), ringMat(0x38e1ff, 0.55));
+    const ringMat = (c: number, o: number) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o });
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.008, 8, 220), ringMat(0xc96442, 0.5));
     ring1.rotation.set(1.2, 0.2, 0);
-    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.004, 8, 220), ringMat(0xff7ac6, 0.4));
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.15, 0.006, 8, 220), ringMat(0x3f4a3b, 0.3));
     ring2.rotation.set(1.9, -0.5, 0.3);
     group.add(ring1, ring2);
 
     // A satellite on each ring.
     const sat = (c: number) => new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 16), new THREE.MeshBasicMaterial({ color: c }));
-    const s1 = sat(0x38e1ff);
-    const s2 = sat(0xff7ac6);
+    const s1 = sat(0xc96442);
+    const s2 = sat(0x3f4a3b);
     ring1.add(s1);
     ring2.add(s2);
 
@@ -134,7 +133,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
     }
     const dGeo = new THREE.BufferGeometry();
     dGeo.setAttribute("position", new THREE.BufferAttribute(dust, 3));
-    const dustPts = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: 0x9fb4ff, size: 0.02, transparent: true, opacity: 0.6 }));
+    const dustPts = new THREE.Points(dGeo, new THREE.PointsMaterial({ color: 0xa39d8f, size: 0.02, transparent: true, opacity: 0.5 }));
     scene.add(dustPts);
 
     // ---- Sizing, input and loop.

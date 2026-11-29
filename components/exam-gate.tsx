@@ -42,14 +42,14 @@ export function ExamGate({ returnTo, configured }: { returnTo: string; configure
             className="w-full rounded-lg border border-[color:var(--border-strong)] bg-[color:var(--bg)] px-4 py-3 font-mono text-[18px] tracking-[0.3em] text-[color:var(--text)]"
           />
           {state.error && (
-            <p id="exam-code-error" role="alert" className="text-[13.5px] text-[#f87171]">
+            <p id="exam-code-error" role="alert" className="text-[13.5px] text-[#b3261e]">
               {state.error}
             </p>
           )}
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[color:var(--text)] px-5 py-3 text-[15px] font-medium text-[color:var(--bg)] hover:shadow-[0_0_30px_-6px_var(--accent)] disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[color:var(--text)] px-5 py-3 text-[15px] font-medium text-[color:var(--bg)] hover:bg-[#3a3830] disabled:opacity-60"
           >
             <LockOpen size={16} />
             {pending ? "Checking…" : "Unlock"}

@@ -21,7 +21,7 @@ export const profile = {
   name: "Karthikay Ampolu",
   short: "AK",
   location: "Visakhapatnam, India",
-  roles: ["Product builder", "Founder, RunwayCRM", "MBA, FinTech & AI", "Markets researcher"],
+  roles: ["Product builder", "Founder, RunwayCRM", "Markets researcher", "Software developer"],
   tagline:
     "I build software, study how businesses and markets work, and ship products that sit where the two meet.",
   email: "ampolukarthikay@gmail.com",
@@ -84,9 +84,8 @@ export const profile = {
       school: "Rajiv Gandhi University of Knowledge Technologies, Srikakulam",
       degree: "B.Tech, Computer Science Engineering",
       period: "Jul 2022 – Apr 2026",
-      note: "CGPA 8.2 / 10",
     },
-  ],
+  ] as { school: string; degree: string; period: string; note?: string }[],
 
   skills: {
     Business: ["Financial Analysis", "Market Research", "Product Management", "Business Strategy"],

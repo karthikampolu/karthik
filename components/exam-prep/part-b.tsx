@@ -146,7 +146,7 @@ export function PartBPractice({ question }: { question: PartBQuestion }) {
         </p>
         <p
           className="ml-auto font-mono text-[15px] tabular-nums"
-          style={{ color: left <= 120 ? "#f87171" : "var(--text)" }}
+          style={{ color: left <= 120 ? "#b3261e" : "var(--text)" }}
           aria-label="Time left"
         >
           {fmt(left)}
@@ -196,7 +196,7 @@ export function PartBPractice({ question }: { question: PartBQuestion }) {
             setRevealed(true);
             setRunning(false);
           }}
-          className="inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:shadow-[0_0_30px_-6px_var(--accent)]"
+          className="inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:bg-[#3a3830]"
         >
           <BookCheck size={15} /> I’m done — check against the model
         </button>
@@ -213,7 +213,7 @@ export function PartBPractice({ question }: { question: PartBQuestion }) {
                     type="checkbox"
                     checked={checked[i]}
                     onChange={() => setChecked((c) => c.map((v, k) => (k === i ? !v : v)))}
-                    className="mt-0.5 h-4 w-4 accent-[#a594ff]"
+                    className="mt-0.5 h-4 w-4 accent-[#3f4a3b]"
                   />
                   <span>{line}</span>
                 </label>
@@ -238,8 +238,8 @@ export function PartBPractice({ question }: { question: PartBQuestion }) {
 }
 
 const CHANCE_STYLE = {
-  "Very likely": "border-[#7f2d2d] text-[#f87171] bg-[#26100f]",
-  Likely: "border-[#7a5f1c] text-[#fbbf24] bg-[#2a2110]",
+  "Very likely": "border-[#e8b9b3] text-[#b3261e] bg-[#fdf1ef]",
+  Likely: "border-[#e7d3a1] text-[#8a6410] bg-[#fbf6e8]",
   Possible: "border-[color:var(--border-strong)] text-[color:var(--text-muted)] bg-[color:var(--bg)]",
 } as const;
 

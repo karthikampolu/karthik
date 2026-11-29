@@ -16,7 +16,7 @@ const BAR_H = 20;
 
 // One hue (the brand accent), monotone light → dark — a rank/severity ramp,
 // never a rainbow. Index = rank (0 = None … 5 = D4).
-const RAMP = ["#241f4a", "#3a3274", "#5143a3", "#6d5bd0", "#8b7cf6", "#a594ff"];
+const RAMP = ["#edf0e9", "#cacfc6", "#a7aea3", "#858c81", "#626b5e", "#3f4a3b"];
 
 /**
  * Horizontal bars ordered by rank, colored on the same rank ramp — color and
