@@ -21,9 +21,9 @@ export const profile = {
   name: "Karthikay Ampolu",
   short: "AK",
   location: "Visakhapatnam, India",
-  roles: ["Product builder", "Founder, RunwayCRM", "Markets researcher", "Software developer"],
+  roles: ["Founding Engineer, RunwayCRM", "Software developer", "Finance & markets researcher", "FinTech builder"],
   tagline:
-    "I build software, study how businesses and markets work, and ship products that sit where the two meet.",
+    "I build software, study finance and how markets work, and ship products where technology meets money.",
   email: "ampolukarthikay@gmail.com",
   socials: [
     { label: "GitHub", href: "https://github.com/karthikampolu" },
@@ -37,10 +37,10 @@ export const profile = {
   experience: [
     {
       org: "RunwayCRM",
-      role: "Founder and Product Development",
+      role: "Founding Engineer",
       period: "Jan 2026 – Jul 2026",
       points: [
-        "Founded and launched a SaaS CRM for email campaigns, lead-capture forms and customer engagement workflows.",
+        "Built and launched a SaaS CRM for email campaigns, lead-capture forms and customer engagement workflows.",
         "Owned product strategy, feature prioritisation, pricing and end-to-end delivery.",
       ],
     },

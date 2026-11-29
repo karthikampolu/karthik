@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Award, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/container";
 import HeroSceneLazy from "@/components/fx/hero-scene-lazy";
 import Tilt from "@/components/fx/tilt";
@@ -23,9 +23,9 @@ export default function Home() {
           <div className="max-w-2xl">
             <div>
               <Reveal delay={0.08}>
-                <h1 className="font-display text-[clamp(3rem,9vw,6.2rem)] leading-[0.92]">
+                <h1 className="font-display text-[clamp(3rem,9vw,6.2rem)] leading-[1.02]">
                   <span className="block text-[color:var(--text)]">Karthikay</span>
-                  <span className="text-gradient block">Ampolu</span>
+                  <span className="text-gradient block pb-[0.14em]">Ampolu</span>
                 </h1>
               </Reveal>
               <Reveal delay={0.16}>
@@ -44,22 +44,6 @@ export default function Home() {
                   >
                     See my work <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                   </Link>
-                  {profile.resume ? (
-                    <a
-                      href={profile.resume.pdf}
-                      download
-                      className="glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium text-[color:var(--text)] transition hover:border-[color:var(--accent)]"
-                    >
-                      <Download size={16} /> Download resume
-                    </a>
-                  ) : (
-                    <Link
-                      href="/certificates"
-                      className="glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-medium text-[color:var(--text)] transition hover:border-[color:var(--accent)]"
-                    >
-                      <Award size={16} /> Certificates
-                    </Link>
-                  )}
                 </div>
               </Reveal>
             </div>

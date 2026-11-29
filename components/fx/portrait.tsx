@@ -43,7 +43,7 @@ export default function Portrait({ className = "" }: { className?: string }) {
           />
           <div className="absolute inset-x-3 bottom-3 rounded-2xl glass px-4 py-3" style={{ transform: "translateZ(60px)" }}>
             <p className="font-display text-[16px] font-semibold text-[color:var(--text)]">{profile.name}</p>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--text-muted)]">{profile.roles[1]}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[color:var(--text-muted)]">{profile.roles[0]}</p>
           </div>
         </div>
       </Tilt>

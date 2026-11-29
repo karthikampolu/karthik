@@ -11,7 +11,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 export const metadata: Metadata = {
   title: "Karthikay Ampolu — Product, Markets & Software",
   description:
-    "Karthikay Ampolu builds software products, researches Indian markets and writes a daily business digest. Founder of RunwayCRM, MBA in FinTech & AI.",
+    "Karthikay Ampolu builds software products, researches Indian markets and writes a daily business digest. Founding engineer at RunwayCRM, with a focus on finance and FinTech.",
   metadataBase: new URL("https://www.karthikampolu.in"),
   openGraph: {
     title: "Karthikay Ampolu — Product, Markets & Software",

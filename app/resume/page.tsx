@@ -24,7 +24,7 @@ export default function ResumePage() {
               One page, <span className="text-gradient">the whole story.</span>
             </h1>
             <p className="mt-5 max-w-md text-[16.5px] leading-relaxed text-[color:var(--text-muted)]">
-              Founder of RunwayCRM, MBA in FinTech &amp; AI, B.Tech in Computer Science, with research on Indian markets.
+              Founding engineer at RunwayCRM, MBA in FinTech &amp; AI, B.Tech in Computer Science, with research on Indian equity markets and FPI flows.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
