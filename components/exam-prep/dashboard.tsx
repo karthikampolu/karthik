@@ -80,7 +80,7 @@ export default function Dashboard({ progress, mocks, onPractice, onReset }: Prop
                       className="w-full max-w-8 rounded-t"
                       style={{
                         height: `${Math.max(2, (Math.max(0, m.score) / maxBar) * 100)}%`,
-                        background: m.score >= TARGET ? "#2f6b3f" : "var(--accent)",
+                        background: m.score >= TARGET ? "#34d399" : "var(--accent)",
                         opacity: i === mocks.length - 1 ? 1 : 0.55,
                       }}
                       title={`Mock ${i + 1}: ${m.score} / ${m.max}`}
@@ -89,10 +89,10 @@ export default function Dashboard({ progress, mocks, onPractice, onReset }: Prop
                 ))}
               </div>
               <div
-                className="pointer-events-none absolute left-0 right-0 border-t border-dashed border-[#2f6b3f]"
+                className="pointer-events-none absolute left-0 right-0 border-t border-dashed border-[#34d399]"
                 style={{ bottom: `${(TARGET / maxBar) * 100}%` }}
               >
-                <span className="absolute right-0 -top-4 text-[10.5px] text-[#2f6b3f]">target {TARGET}</span>
+                <span className="absolute right-0 -top-4 text-[10.5px] text-[#34d399]">target {TARGET}</span>
               </div>
             </div>
             <p className="mt-3 text-[14px] leading-relaxed text-[color:var(--text-muted)]">
@@ -143,7 +143,7 @@ export default function Dashboard({ progress, mocks, onPractice, onReset }: Prop
                     <button
                       type="button"
                       onClick={() => onPractice({ unit: u.id, status: "wrong" })}
-                      className="text-[#b3261e] hover:underline"
+                      className="text-[#f87171] hover:underline"
                     >
                       Revise {t.wrongNow} wrong
                     </button>
@@ -186,7 +186,7 @@ export default function Dashboard({ progress, mocks, onPractice, onReset }: Prop
                   <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[color:var(--text-faint)]">
                     {w.unit.replace("u", "Unit ")}
                   </span>
-                  <span className="ml-auto tabular-nums text-[#b3261e]">{Math.round(w.acc * 100)}%</span>
+                  <span className="ml-auto tabular-nums text-[#f87171]">{Math.round(w.acc * 100)}%</span>
                 </li>
               ))}
             </ul>
@@ -198,7 +198,7 @@ export default function Dashboard({ progress, mocks, onPractice, onReset }: Prop
         <button
           type="button"
           onClick={() => onPractice({ unit: "all", status: "wrong" })}
-          className="rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:bg-[#3a3830]"
+          className="rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:shadow-[0_0_30px_-6px_var(--accent)]"
         >
           Revise all my wrong answers
         </button>
@@ -207,7 +207,7 @@ export default function Dashboard({ progress, mocks, onPractice, onReset }: Prop
           onClick={() => {
             if (window.confirm("Clear all saved progress and mock scores on this device?")) onReset();
           }}
-          className="text-[13px] text-[color:var(--text-faint)] hover:text-[#b3261e]"
+          className="text-[13px] text-[color:var(--text-faint)] hover:text-[#f87171]"
         >
           Reset my progress
         </button>

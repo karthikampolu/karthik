@@ -1,18 +1,22 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import SiteChrome from "@/components/site-chrome";
 
+const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+
 export const metadata: Metadata = {
-  title: "AK — Business Engineering",
+  title: "Karthikay Ampolu — Product, Markets & Software",
   description:
-    "Building useful software, understanding businesses, and continuously learning. AK writes about technology, business, and product building.",
+    "Karthikay Ampolu builds software products, researches Indian markets and writes a daily business digest. Founder of RunwayCRM, MBA in FinTech & AI.",
   metadataBase: new URL("https://www.karthikampolu.in"),
   openGraph: {
-    title: "AK — Business Engineering",
-    description:
-      "Building useful software, understanding businesses, and continuously learning.",
+    title: "Karthikay Ampolu — Product, Markets & Software",
+    description: "Products shipped, market research, certificates and a daily business digest.",
     type: "website",
   },
   twitter: {
@@ -20,13 +24,23 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#06070c",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="font-body antialiased min-h-screen flex flex-col">
         <SiteChrome>
+          <div className="site-bg" aria-hidden>
+            <div className="aurora aurora-1" />
+            <div className="aurora aurora-2" />
+            <div className="aurora aurora-3" />
+          </div>
           <Nav />
         </SiteChrome>
         <main className="flex-1">{children}</main>

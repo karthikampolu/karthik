@@ -194,7 +194,7 @@ export default function MockTest({ progress, ready, record, addMock, onPracticeW
             type="button"
             disabled={!ready}
             onClick={start}
-            className="inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-6 py-3 text-[15px] font-medium text-[color:var(--bg)] hover:bg-[#3a3830] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-6 py-3 text-[15px] font-medium text-[color:var(--bg)] hover:shadow-[0_0_30px_-6px_var(--accent)] disabled:opacity-50"
           >
             <Timer size={16} /> {fixed ? "Start Part A" : "Start mock"}
           </button>
@@ -230,7 +230,7 @@ export default function MockTest({ progress, ready, record, addMock, onPracticeW
               const left = qs.length - (stats.correct + stats.wrong);
               if (left === 0 || window.confirm(`${left} question(s) are unanswered. Submit anyway?`)) submit();
             }}
-            className="ml-auto rounded-full bg-[color:var(--text)] px-4 py-1.5 text-[13px] font-medium text-[color:var(--bg)] hover:bg-[#3a3830]"
+            className="ml-auto rounded-full bg-[color:var(--text)] px-4 py-1.5 text-[13px] font-medium text-[color:var(--bg)] hover:shadow-[0_0_30px_-6px_var(--accent)]"
           >
             Submit
           </button>
@@ -361,7 +361,7 @@ export default function MockTest({ progress, ready, record, addMock, onPracticeW
           <button
             type="button"
             onClick={() => setPhase("setup")}
-            className="rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:bg-[#3a3830]"
+            className="rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:shadow-[0_0_30px_-6px_var(--accent)]"
           >
             New mock
           </button>

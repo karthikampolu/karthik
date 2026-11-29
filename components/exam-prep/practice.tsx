@@ -195,9 +195,9 @@ export default function Practice({ progress, ready, record, preset, active }: Pr
         </span>
         <span>
           This round:{" "}
-          <span className="text-[#2f6b3f] font-medium tabular-nums">{run.right} right</span>
+          <span className="text-[#34d399] font-medium tabular-nums">{run.right} right</span>
           {" · "}
-          <span className="text-[#b3261e] font-medium tabular-nums">{run.wrong} wrong</span>
+          <span className="text-[#f87171] font-medium tabular-nums">{run.wrong} wrong</span>
         </span>
         <span className="sm:ml-auto tabular-nums">
           Overall mastered {overall.mastered} / {overall.total}
@@ -233,7 +233,7 @@ export default function Practice({ progress, ready, record, preset, active }: Pr
             <button
               type="button"
               onClick={() => setRound((r) => r + 1)}
-              className="inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:bg-[#3a3830]"
+              className="inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:shadow-[0_0_30px_-6px_var(--accent)]"
             >
               <RotateCcw size={14} /> Go again
             </button>

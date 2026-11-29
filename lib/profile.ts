@@ -1,0 +1,108 @@
+/**
+ * Everything the site says about Karthikay, in one place. Facts come from
+ * the resume and certificates; update them here and every page follows.
+ */
+
+export type Certificate = {
+  slug: string;
+  title: string;
+  issuer: string;
+  date: string;
+  detail?: string;
+  /** Public path of the PDF to download. */
+  pdf?: string;
+  /** Preview image (first page). */
+  image?: string;
+  /** Verification link, if the issuer offers one. */
+  verify?: string;
+};
+
+export const profile = {
+  name: "Karthikay Ampolu",
+  short: "AK",
+  location: "Visakhapatnam, India",
+  roles: ["Product builder", "Founder, RunwayCRM", "MBA, FinTech & AI", "Markets researcher"],
+  tagline:
+    "I build software, study how businesses and markets work, and ship products that sit where the two meet.",
+  email: "ampolukarthikay@gmail.com",
+  socials: [
+    { label: "GitHub", href: "https://github.com/karthikampolu" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/karthik-a-942573328/" },
+  ],
+  /** Set once the photo is added to /public (a background-removed PNG works best). */
+  photo: null as string | null,
+  /** Set once the resume PDF is added to /public. */
+  resume: null as { pdf: string; image?: string; updated: string } | null,
+
+  experience: [
+    {
+      org: "RunwayCRM",
+      role: "Founder and Product Development",
+      period: "Jan 2026 – Jul 2026",
+      points: [
+        "Founded and launched a SaaS CRM for email campaigns, lead-capture forms and customer engagement workflows.",
+        "Owned product strategy, feature prioritisation, pricing and end-to-end delivery.",
+      ],
+    },
+    {
+      org: "Visakhapatnam Steel Plant (RINL)",
+      role: "Summer Intern, Database Management Systems",
+      period: "Summer 2024",
+      points: [
+        "Worked with industry experts on enterprise SQL Server databases for manufacturing operations.",
+        "Applied database optimisation and administration practices in an industrial setting.",
+      ],
+    },
+  ],
+
+  research: [
+    {
+      title: "Growth and Composition of FPI Assets Under Custody in India",
+      kind: "Market analysis",
+      points: [
+        "Analysed 9 years of NSDL data on FPI assets under custody, growth trends and investor concentration.",
+        "Built an Excel model of AUC growth to size the opportunity for custodian banks.",
+      ],
+    },
+    {
+      title: "Market Reaction to Corporate Action Announcements in Indian Equity Markets",
+      kind: "Event study",
+      points: [
+        "Measured the effect of bonus issues and buybacks on stock returns across Nifty 500 companies.",
+        "Collected price and announcement data in Python and computed abnormal returns.",
+      ],
+    },
+  ],
+
+  education: [
+    {
+      school: "Mittal School of Business, Lovely Professional University",
+      degree: "MBA, FinTech & Artificial Intelligence",
+      period: "Jul 2026 – Present",
+    },
+    {
+      school: "Rajiv Gandhi University of Knowledge Technologies, Srikakulam",
+      degree: "B.Tech, Computer Science Engineering",
+      period: "Jul 2022 – Apr 2026",
+      note: "CGPA 8.2 / 10",
+    },
+  ],
+
+  skills: {
+    Business: ["Financial Analysis", "Market Research", "Product Management", "Business Strategy"],
+    Technical: ["SQL", "Python", "Excel", "Power BI", "Next.js", "TypeScript"],
+    Tools: ["Git", "GitHub", "Postman", "Firebase", "Google Cloud"],
+  } as Record<string, string[]>,
+
+  certificates: [
+    {
+      slug: "nism-sebi-investor",
+      title: "SEBI Investor Certification Examination",
+      issuer: "NISM × SEBI",
+      date: "Jan 2025",
+      detail: "Scored 47 / 50 · valid till Jan 2027",
+      pdf: "/certificates/nism-sebi-investor-certification.pdf",
+      image: "/certificates/nism-sebi-investor-certification.jpg",
+    },
+  ] as Certificate[],
+};

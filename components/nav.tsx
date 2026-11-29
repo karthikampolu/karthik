@@ -1,75 +1,125 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import Container from "@/components/ui/container";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Download, Menu, X } from "lucide-react";
+import { profile } from "@/lib/profile";
 
 const links = [
   { href: "/about", label: "About" },
-  { href: "/my-work", label: "My Work" },
+  { href: "/my-work", label: "Work" },
+  { href: "/certificates", label: "Certificates" },
+  { href: "/resume", label: "Resume" },
   { href: "/digest", label: "Digest" },
-  { href: "/newsletter", label: "Newsletter" },
   { href: "/contact", label: "Contact" },
 ];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const path = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[color:var(--border)] bg-[color:var(--bg)]/85 backdrop-blur-md">
-      <Container className="max-w-5xl">
-        <div className="flex h-16 items-center justify-between">
-          <Link
-            href="/"
-            className="font-display text-lg tracking-tight text-[color:var(--text)]"
-            onClick={() => setOpen(false)}
-          >
-            Karthikay Ampolu
-          </Link>
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
+      <div
+        className={`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-3 pl-4 transition-all duration-500 ${
+          scrolled || open ? "glass bg-[#090a12]/80 shadow-[0_10px_40px_-12px_rgba(0,0,0,0.6)]" : "border border-transparent"
+        }`}
+      >
+        <Link href="/" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
+          <span className="ring-gradient grid h-8 w-8 place-items-center rounded-lg bg-[color:var(--surface)] font-display text-[13px] font-semibold">
+            {profile.short}
+          </span>
+          <span className="hidden font-display text-[15px] font-medium text-[color:var(--text)] sm:block">{profile.name}</span>
+        </Link>
 
-          <nav className="hidden sm:flex items-center gap-7">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="underline-fade text-[14px] text-[color:var(--text-muted)] hover:text-[color:var(--accent)] transition-colors"
-              >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`relative rounded-full px-3.5 py-1.5 text-[14px] transition-colors ${
+                isActive(l.href) ? "text-[color:var(--text)]" : "text-[color:var(--text-muted)] hover:text-[color:var(--text)]"
+              }`}
+            >
+              {isActive(l.href) && (
+                <motion.span
+                  layoutId="nav-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-white/[0.07] ring-1 ring-white/10"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
+              {l.label}
+            </Link>
+          ))}
+        </nav>
 
+        <div className="flex items-center gap-2">
+          {profile.resume ? (
+            <a
+              href={profile.resume.pdf}
+              download
+              className="hidden items-center gap-1.5 rounded-full bg-[color:var(--text)] px-4 py-2 text-[13.5px] font-medium text-[color:var(--bg)] transition hover:shadow-[0_0_30px_-6px_var(--accent)] sm:inline-flex"
+            >
+              <Download size={14} /> Resume
+            </a>
+          ) : (
+            <Link
+              href="/contact"
+              className="hidden items-center rounded-full bg-[color:var(--text)] px-4 py-2 text-[13.5px] font-medium text-[color:var(--bg)] transition hover:shadow-[0_0_30px_-6px_var(--accent)] sm:inline-flex"
+            >
+              Let&apos;s talk
+            </Link>
+          )}
           <button
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="sm:hidden -mr-2 p-2 text-[color:var(--text)]"
+            className="grid h-10 w-10 place-items-center rounded-xl text-[color:var(--text)] lg:hidden"
           >
             {open ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
           </button>
         </div>
-      </Container>
+      </div>
 
-      {open && (
-        <nav className="sm:hidden border-t border-[color:var(--border)] bg-[color:var(--bg)]">
-          <Container className="max-w-5xl">
-            <div className="flex flex-col py-4">
-              {links.map((l) => (
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+            className="glass mx-auto mt-2 max-w-6xl rounded-2xl bg-[#090a12]/90 p-2 lg:hidden"
+            aria-label="Mobile"
+          >
+            {links.map((l, i) => (
+              <motion.div key={l.href} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.03 * i }}>
                 <Link
-                  key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="py-3 text-[16px] text-[color:var(--text)] border-b border-[color:var(--border)] last:border-b-0"
+                  className={`block rounded-xl px-4 py-3 text-[16px] ${
+                    isActive(l.href) ? "bg-white/[0.07] text-[color:var(--text)]" : "text-[color:var(--text-muted)]"
+                  }`}
                 >
                   {l.label}
                 </Link>
-              ))}
-            </div>
-          </Container>
-        </nav>
-      )}
+              </motion.div>
+            ))}
+          </motion.nav>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

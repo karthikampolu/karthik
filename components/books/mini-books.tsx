@@ -45,7 +45,7 @@ const tdr = td + " text-right tabular-nums whitespace-nowrap";
 
 function Money({ v, bold }: { v: number; bold?: boolean }) {
   return (
-    <span className={`tabular-nums ${v < -0.005 ? "text-[#b3261e]" : ""} ${bold ? "font-medium" : ""}`}>
+    <span className={`tabular-nums ${v < -0.005 ? "text-[#f87171]" : ""} ${bold ? "font-medium" : ""}`}>
       {inr(v)}
     </span>
   );
@@ -72,7 +72,7 @@ function Badge({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] ${
-        ok ? "bg-[color:var(--accent-soft)] text-[color:var(--accent)]" : "bg-[#fbeae8] text-[#b3261e]"
+        ok ? "bg-[color:var(--accent-soft)] text-[color:var(--accent)]" : "bg-[#2a1214] text-[#f87171]"
       }`}
     >
       {children}
@@ -382,7 +382,7 @@ function NewTxn({ txns, setTxns }: { txns: Txn[]; setTxns: React.Dispatch<React.
           type="button"
           onClick={add}
           disabled={!draft.amount || !balanced}
-          className="w-full rounded-lg bg-[color:var(--accent)] px-4 py-2.5 text-[14px] text-white disabled:opacity-40"
+          className="w-full rounded-lg bg-[color:var(--accent)] px-4 py-2.5 text-[14px] text-[color:var(--bg)] disabled:opacity-40"
         >
           Add entry
         </button>
@@ -509,7 +509,7 @@ function Invoices({ txns, setTxns }: { txns: Txn[]; setTxns: React.Dispatch<Reac
                   <button
                     type="button"
                     onClick={() => markPaid(txn.ref!, txn.party, gross)}
-                    className="rounded-lg bg-[color:var(--accent)] px-3.5 py-2 text-[13px] text-white"
+                    className="rounded-lg bg-[color:var(--accent)] px-3.5 py-2 text-[13px] text-[color:var(--bg)]"
                   >
                     Mark as paid (record receipt)
                   </button>

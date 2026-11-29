@@ -5,10 +5,10 @@ import { ArrowRight, Check, X, Lightbulb, TriangleAlert } from "lucide-react";
 import { LETTERS, type Shown } from "@/components/exam-prep/engine";
 import type { Level, Mcq } from "@/lib/exam-prep/types";
 
-export const GOOD = "#2f6b3f";
-export const GOOD_BG = "#e9f3ea";
-export const BAD = "#b3261e";
-export const BAD_BG = "#fcebe8";
+export const GOOD = "#34d399";
+export const GOOD_BG = "#0f2a1c";
+export const BAD = "#f87171";
+export const BAD_BG = "#2a1214";
 
 export function Card({
   title,
@@ -58,9 +58,9 @@ export function Chip({
 }
 
 const LEVEL_STYLE: Record<Level, string> = {
-  easy: "border-[#b9d8bf] text-[#2f6b3f] bg-[#f1f8f2]",
-  medium: "border-[#e7d3a1] text-[#8a6410] bg-[#fbf6e8]",
-  hard: "border-[#e8b9b3] text-[#b3261e] bg-[#fdf1ef]",
+  easy: "border-[#1f6b45] text-[#34d399] bg-[#0c2016]",
+  medium: "border-[#7a5f1c] text-[#fbbf24] bg-[#2a2110]",
+  hard: "border-[#7f2d2d] text-[#f87171] bg-[#26100f]",
 };
 
 export function LevelBadge({ level }: { level: Level }) {
@@ -116,11 +116,11 @@ export function Options({
         }
         if (locked) {
           if (isCorrect) {
-            cls = "border-[#8cc49a] bg-[#e9f3ea]";
-            badge = "border-[#2f6b3f] bg-[#2f6b3f] text-white";
+            cls = "border-[#2f855a] bg-[#0f2a1c]";
+            badge = "border-[#34d399] bg-[#34d399] text-white";
           } else if (isPicked) {
-            cls = "border-[#e3a39c] bg-[#fcebe8]";
-            badge = "border-[#b3261e] bg-[#b3261e] text-white";
+            cls = "border-[#9b3b3b] bg-[#2a1214]";
+            badge = "border-[#f87171] bg-[#f87171] text-white";
           } else {
             cls = "border-[color:var(--border)] bg-[color:var(--bg)] opacity-60";
           }
@@ -221,9 +221,9 @@ export function FlashCard({
           </div>
 
           {q.note && (
-            <div className="flex gap-2.5 rounded-lg bg-[#fbf6e8] px-3 py-2.5">
-              <TriangleAlert size={16} className="mt-0.5 shrink-0 text-[#8a6410]" />
-              <p className="text-[13px] leading-relaxed text-[#6b4f0c]">{q.note}</p>
+            <div className="flex gap-2.5 rounded-lg bg-[#2a2110] px-3 py-2.5">
+              <TriangleAlert size={16} className="mt-0.5 shrink-0 text-[#fbbf24]" />
+              <p className="text-[13px] leading-relaxed text-[#fcd34d]">{q.note}</p>
             </div>
           )}
 
@@ -235,7 +235,7 @@ export function FlashCard({
               <button
                 type="button"
                 onClick={onNext}
-                className="ml-auto inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:bg-[#3a3830] transition-colors"
+                className="ml-auto inline-flex items-center gap-2 rounded-full bg-[color:var(--text)] px-5 py-2.5 text-[14px] font-medium text-[color:var(--bg)] hover:shadow-[0_0_30px_-6px_var(--accent)] transition-colors"
               >
                 {nextLabel}
                 <ArrowRight size={15} />

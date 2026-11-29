@@ -9,13 +9,13 @@ type CommonProps = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full text-[15px] font-medium px-5 py-2.5 transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-full text-[15px] font-medium px-5 py-2.5 transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none";
 
 const variants: Record<string, string> = {
   primary:
-    "bg-[color:var(--text)] text-[color:var(--bg)] hover:bg-[#3a3830]",
+    "bg-[color:var(--text)] text-[color:var(--bg)] hover:shadow-[0_0_32px_-6px_var(--accent)] hover:-translate-y-px",
   secondary:
-    "border border-[color:var(--border-strong)] text-[color:var(--text)] hover:border-[color:var(--text)] bg-transparent",
+    "border border-[color:var(--border-strong)] text-[color:var(--text)] hover:border-[color:var(--accent)] bg-white/[0.03] backdrop-blur",
   ghost:
     "text-[color:var(--text-muted)] hover:text-[color:var(--text)] px-2",
 };
