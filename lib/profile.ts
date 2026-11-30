@@ -29,8 +29,12 @@ export const profile = {
     { label: "GitHub", href: "https://github.com/karthikampolu" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/karthik-a-942573328/" },
   ],
-  /** Set once the resume PDF is added to /public. */
-  resume: null as { pdf: string; image?: string; updated: string } | null,
+  /** The downloadable CV (phone number left out on purpose). */
+  resume: {
+    pdf: "/resume/Karthikay_Ampolu_CV.pdf",
+    image: "/resume/Karthikay_Ampolu_CV.jpg",
+    updated: "Nov 2026",
+  } as { pdf: string; image?: string; updated: string } | null,
 
   experience: [
     {

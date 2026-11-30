@@ -36,7 +36,7 @@ export default function ResumePage() {
                     download
                     className="inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--text)] px-6 py-3 text-[15px] font-medium text-[color:var(--bg)] transition hover:bg-[#3a3830]"
                   >
-                    <Download size={16} /> Download PDF
+                    <Download size={16} /> Download CV
                   </a>
                   <a href={r.pdf} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] text-[color:var(--text)]">
                     <ExternalLink size={16} /> Open in new tab
@@ -44,7 +44,7 @@ export default function ResumePage() {
                 </>
               ) : (
                 <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-full bg-[color:var(--text)] px-6 py-3 text-[15px] font-medium text-[color:var(--bg)]">
-                  <Mail size={16} /> Request my resume
+                  <Mail size={16} /> Get in touch
                 </Link>
               )}
             </div>
@@ -73,7 +73,7 @@ export default function ResumePage() {
           <Tilt className="rounded-[24px]" max={8}>
             <div className="ring-gradient overflow-hidden rounded-[24px] bg-[color:var(--surface)] p-2">
               {r?.image ? (
-                <a href={r.pdf} target="_blank" rel="noopener noreferrer" className="relative block aspect-[0.773] overflow-hidden rounded-[18px] bg-white" style={{ transform: "translateZ(20px)" }}>
+                <a href={r.pdf} target="_blank" rel="noopener noreferrer" className="relative block aspect-[210/297] overflow-hidden rounded-[18px] bg-white" style={{ transform: "translateZ(20px)" }}>
                   <Image src={r.image} alt={`${profile.name} resume, page 1`} fill sizes="(max-width: 1024px) 92vw, 560px" className="object-contain" />
                 </a>
               ) : (

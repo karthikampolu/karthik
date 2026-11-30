@@ -72,7 +72,7 @@ export default function Nav() {
               download
               className="hidden items-center gap-1.5 rounded-full bg-[color:var(--text)] px-4 py-2 text-[13.5px] font-medium text-[color:var(--bg)] transition hover:-translate-y-px sm:inline-flex"
             >
-              <Download size={14} /> Resume
+              <Download size={14} /> Download CV
             </a>
           ) : (
             <Link
